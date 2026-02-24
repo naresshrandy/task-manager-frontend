@@ -1,70 +1,170 @@
-# Getting Started with Create React App
+# 🌈 Task Manager — Full Stack App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full stack Task Manager application built with **FastAPI** (Python) backend and **React** frontend, featuring JWT authentication and full CRUD operations.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Live Demo
 
-### `npm start`
+- **Frontend:** https://task-manager-frontend.onrender.com
+- **Backend API:** https://task-manager-api-8c04.onrender.com
+- **API Docs:** https://task-manager-api-8c04.onrender.com/docs
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📸 Features
 
-### `npm test`
+- ✅ User Signup & Login
+- ✅ JWT Authentication (protected routes)
+- ✅ Create, Read, Update, Delete tasks
+- ✅ Mark tasks as complete/incomplete
+- ✅ Each user only sees their own tasks
+- ✅ Colorful, responsive UI
+- ✅ Live deployed on Render
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🛠️ Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Backend
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| FastAPI | REST API framework |
+| SQLite | Database |
+| SQLAlchemy | ORM (database connection) |
+| Pydantic | Data validation |
+| JWT (python-jose) | Authentication tokens |
+| Passlib + bcrypt | Password hashing |
+| Uvicorn | ASGI server |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Frontend
+| Technology | Purpose |
+|---|---|
+| React | UI framework |
+| Axios | HTTP requests to API |
+| CSS | Styling |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 📁 Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+task-manager-api/          ← Backend
+├── app/
+│   ├── main.py            ← API endpoints
+│   ├── database.py        ← Database connection
+│   ├── models.py          ← Database table structure
+│   ├── schemas.py         ← Request/response validation
+│   └── auth.py            ← JWT authentication logic
+├── requirements.txt
+└── Procfile
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+task-manager-frontend/     ← Frontend
+├── src/
+│   ├── App.js             ← Main React component
+│   ├── App.css            ← Styles
+│   ├── api.js             ← API calls
+│   └── index.js           ← Entry point
+└── package.json
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🔌 API Endpoints
 
-## Learn More
+| Method | Endpoint | Description | Auth Required |
+|---|---|---|---|
+| POST | `/signup` | Create new user account | ❌ |
+| POST | `/login` | Login and get JWT token | ❌ |
+| GET | `/tasks` | Get all your tasks | ✅ |
+| POST | `/tasks` | Create a new task | ✅ |
+| GET | `/tasks/{id}` | Get a specific task | ✅ |
+| PUT | `/tasks/{id}` | Update a task | ✅ |
+| DELETE | `/tasks/{id}` | Delete a task | ✅ |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## ⚙️ Run Locally
 
-### Code Splitting
+### Backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+# Clone the repo
+git clone https://github.com/naresshrandy/task-manager-api.git
+cd task-manager-api
 
-### Analyzing the Bundle Size
+# Create virtual environment
+python -m venv venv
+venv\Scripts\activate  # Windows
+source venv/bin/activate  # Mac/Linux
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+# Install dependencies
+pip install -r requirements.txt
 
-### Making a Progressive Web App
+# Create .env file
+echo SECRET_KEY=your-secret-key > .env
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+# Run the server
+uvicorn app.main:app --reload
+```
 
-### Advanced Configuration
+API will be live at: `http://127.0.0.1:8000`
+Interactive docs at: `http://127.0.0.1:8000/docs`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+### Frontend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```bash
+# Clone the repo
+git clone https://github.com/naresshrandy/task-manager-frontend.git
+cd task-manager-frontend
 
-### `npm run build` fails to minify
+# Install dependencies
+npm install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# Start the app
+npm start
+```
+
+App will be live at: `http://localhost:3000`
+
+---
+
+## 🔐 Authentication Flow
+
+```
+1. User signs up → password hashed with bcrypt → saved to database
+2. User logs in → credentials verified → JWT token returned
+3. User sends token with every request (Authorization: Bearer <token>)
+4. API verifies token → allows or blocks access
+5. Token expires after 30 minutes → user logs in again
+```
+
+---
+
+## 🌍 Deployment
+
+Both apps are deployed on **Render** for free:
+
+- Backend deployed as a **Web Service** (Python)
+- Frontend deployed as a **Static Site** (React)
+
+---
+
+## 📚 What I Learned
+
+- Building REST APIs with FastAPI
+- Database design with SQLAlchemy + SQLite
+- JWT authentication and password hashing
+- React hooks (useState, useEffect)
+- Connecting frontend to backend with Axios
+- CORS configuration
+- Deploying full stack apps to the cloud
+
+---
+
+## 👨‍💻 Author
+
+Built by **naresshrandy** — learning full stack development one project at a time! 🚀
